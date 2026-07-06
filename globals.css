@@ -1,0 +1,77 @@
+/* Southern True Digital — Atlantic blue theme
+   Ink navy · warm white · estuary-blue accent. No gradients.
+   Type: Marcellus (display) + Hanken Grotesk (UI/body). */
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{
+  --ink:#0F2334; --ink-soft:#22405C; --mute:#5A6B7B;
+  --paper:#FBFBF9; --card:#FFFFFF; --line:#E2E4E4; --line-soft:#EEF0EF;
+  --blue:#2E5D8C; --blue-deep:#234A72; --blue-soft:#EDF2F8; --blue-line:#C7D6E5;
+  --ok:#2F6B4F; --ok-soft:#EBF2EC; --err:#8A3B2E; --err-soft:#F7ECE9;
+  --shadow:0 1px 2px rgba(15,35,52,.05), 0 8px 28px rgba(15,35,52,.07);
+}
+*{box-sizing:border-box; margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif; background:var(--paper); color:var(--ink);
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased}
+::selection{background:var(--blue-soft)}
+img{display:block; max-width:100%}
+a{color:inherit}
+.serif{font-family:'Marcellus',Georgia,serif; font-weight:400; letter-spacing:.005em}
+.eyebrow{font-size:11px; letter-spacing:.17em; text-transform:uppercase; font-weight:700; color:var(--blue)}
+.mute{color:var(--mute)} .small{font-size:13px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; cursor:pointer;
+  font:600 14px 'Hanken Grotesk'; border-radius:8px; padding:12px 22px; transition:all .18s ease; text-decoration:none}
+.btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+.btn-primary{background:var(--navy); color:#fff}
+.btn-primary:hover{background:#0F2E5A}
+.btn-blue{background:var(--blue); color:#fff}
+.btn-blue:hover{background:var(--blue-deep)}
+.btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink); background:#fff}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+.input,.textarea{width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:8px;
+  font:400 15px 'Hanken Grotesk'; color:var(--ink); background:#fff; transition:border-color .15s}
+.input:focus,.textarea:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-soft)}
+.input.invalid{border-color:var(--err); background:var(--err-soft)}
+.textarea{min-height:96px; resize:vertical; line-height:1.55}
+.label{display:block; font-weight:600; font-size:13.5px; margin-bottom:6px}
+.help{font-size:12.5px; color:var(--mute); margin-top:5px}
+.errmsg{font-size:12.5px; color:var(--err); margin-top:5px; font-weight:600}
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:4px 11px; border-radius:99px}
+.chip-ok{background:var(--ok-soft); color:var(--ok)}
+.chip-wait{background:var(--blue-soft); color:var(--blue)}
+.chip-idle{background:var(--line-soft); color:var(--mute)}
+.opt{display:flex; gap:12px; align-items:flex-start; padding:13px 15px; border:1px solid var(--line);
+  border-radius:10px; cursor:pointer; transition:all .15s; background:#fff; margin-bottom:8px}
+.opt:hover{border-color:var(--blue-line)}
+.opt.on{border-color:var(--blue); background:var(--blue-soft)}
+.opt input{margin-top:3px; accent-color:var(--blue)}
+.fade{animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none} html{scroll-behavior:auto}}
+.navlink{background:none; border:none; cursor:pointer; font:500 14px 'Hanken Grotesk'; color:var(--mute);
+  padding:8px 4px; border-radius:6px; text-align:left; width:100%; display:flex; gap:10px; align-items:center; text-decoration:none}
+.navlink:hover{color:var(--ink)}
+.navlink.on{color:var(--ink); font-weight:700}
+.spine{position:relative}
+.spine:before{content:''; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--line)}
+.spine-row{position:relative; padding-left:28px; padding-bottom:22px}
+.spine-row:last-child{padding-bottom:0}
+.spine-dot{position:absolute; left:0; top:3px; width:16px; height:16px; border-radius:50%;
+  border:2px solid var(--line); background:var(--paper); display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:9px; font-weight:700}
+.spine-dot.done{border-color:var(--blue); background:var(--blue)}
+.spine-dot.now{border-color:var(--blue); background:#fff}
+.spine-dot.now:after{content:''; width:6px; height:6px; border-radius:50%; background:var(--blue)}
+.modal-bg{position:fixed; inset:0; background:rgba(15,35,52,.45); display:flex; align-items:center;
+  justify-content:center; padding:20px; z-index:50; animation:fadeUp .2s ease}
+.code-box{width:44px; height:54px; text-align:center; font:600 22px 'Hanken Grotesk'; border:1px solid var(--line); border-radius:8px}
+.code-box:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-soft)}
+a.plain{color:var(--blue); font-weight:600; text-decoration:none}
+.securenote{display:flex; gap:9px; align-items:flex-start; padding:11px 14px;
+  background:var(--blue-soft); border:1px solid var(--blue-line); border-radius:10px; font-size:13px; color:var(--ink-soft)}
+.photo{border-radius:14px; object-fit:cover; box-shadow:var(--shadow)}
+@media (max-width:860px){ .sidebar{display:none !important} .grid2,.grid3,.hero-grid{grid-template-columns:1fr !important} .mobilenav{display:flex !important} }
+@media (max-width:560px){ .grid2s{grid-template-columns:1fr !important} }
